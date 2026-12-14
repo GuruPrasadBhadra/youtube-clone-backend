@@ -33,7 +33,6 @@ const userSchema = new Schema(
     },
     coverImage: {
       type: String, // cloudenary url
-      required: true,
     },
     watchHistory: [
       {
@@ -53,22 +52,22 @@ const userSchema = new Schema(
 );
 
 userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+  if (!this.isModified("password")) return 
 
   this.password = await bcrypt.hash(this.password, 10);
-  next();
+  
 });
 
 // custome method
 
-userSchema.method.isPasswordModified = async function (password) {
+userSchema.methods.isPasswordCorrect = async function (password) {
   return await bcrypt.compare(password, this.password);
 };
 
 //jwt token generated access token custome method
 
-userSchema.method.generateAccessToken = function () {
-  jwt.sign(
+userSchema.methods.generateAccessToken = function () {
+  return jwt.sign(
     {
       _id: this._id,
       userName: this.userName,
@@ -84,8 +83,8 @@ userSchema.method.generateAccessToken = function () {
 
 //jwt token generated refresh token custome method
 
-userSchema.method.generateRefreshToken = function () {
-  jwt.sign(
+userSchema.methods.generateRefreshToken = function () {
+ return jwt.sign(
     {
       _id: this._id,
     },

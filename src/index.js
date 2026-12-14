@@ -1,9 +1,11 @@
 //require('dotenv').config({path:"./env"})
 import { app } from "./app.js";
 import connectDB from "./db/index.js";
-import dotenv from "dotenv";
+// import dotenv from "dotenv";
+import dotenv from "dotenv/config";
 
-dotenv.config();
+
+// dotenv.config();
 
 connectDB()
   .then(() => {

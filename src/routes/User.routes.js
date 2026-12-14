@@ -1,6 +1,7 @@
 import { Router } from "express";
-import { registerUser } from "../controllers/User.controller.js";
+import { loginUser, logoutUser, registerUser, refreshAccessToken } from "../controllers/User.controller.js";
 import { upload } from "../middlewares/Multer.middleware.js";
+import { verifyJWT } from "../middlewares/Auth.middleware.js";
 
 const router = Router();
 
@@ -17,5 +18,11 @@ router.route("/register").post(
   ]),
   registerUser
 );
+
+router.route("/login").post(loginUser)
+router.route("/logout").post(verifyJWT,logoutUser)
+router.route("/refresh-token").post(refreshAccessToken)
+
+
 
 export { router };
