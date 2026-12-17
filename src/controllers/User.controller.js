@@ -441,6 +441,5 @@ export {
   updateUserAvtar,
   updateUserCoverImage,
   getUserChannelProfile,
-  getUserChannelProfile,
   getWatchHistory
 };

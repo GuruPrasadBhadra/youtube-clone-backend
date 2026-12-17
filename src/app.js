@@ -20,7 +20,7 @@ app.use(cookieParser())
 // Import of routes
 
 import { router } from "./routes/User.routes.js"
-
+import { videoRouter } from "./routes/Video.routes.js"
 
 
 
@@ -29,6 +29,7 @@ import { router } from "./routes/User.routes.js"
 // Declaration of routes
 
 app.use("/api/v1/users",router)
+app.use("/api/v1/videos",videoRouter)
 
 
 export {app}
